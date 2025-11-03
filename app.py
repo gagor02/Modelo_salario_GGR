@@ -122,7 +122,7 @@ app.layout = html.Div([
             ),
 
             html.Button(
-                '🔮 Calcular Salario Estimado',
+                'Calcular Salario Estimado',
                 id='predict-button',
                 n_clicks=0,
                 style={
@@ -144,7 +144,7 @@ app.layout = html.Div([
                          'textAlign': 'center',
                          'fontSize': '28px',
                          'fontWeight': '700',
-                         'color': '#16a34a',
+                         'color': "#4C00FF",
                          'marginTop': '25px',
                          'minHeight': '50px'
                      }),
@@ -262,7 +262,7 @@ def predict_salary(n_clicks, years):
         height=400
     )
     
-    output_text = f"Salario Predicho: ${predicted_salary:,.2f}"
+    output_text = f"Salario Calculado: ${predicted_salary:,.2f}"
     
     return output_text, fig, db_status
 
