@@ -1,12 +1,7 @@
--- ================================================
--- ACT XI: Database Schema for Salary Predictor
--- ================================================
 
--- Create database (run this separately if needed)
--- CREATE DATABASE salary_predictor_db;
 
--- Connect to database
--- \c salary_predictor_db;
+-- CREATE DATABASE predic_salario_db;
+
 
 -- Table to store prediction history
 CREATE TABLE IF NOT EXISTS predictions (

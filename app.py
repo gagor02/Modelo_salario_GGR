@@ -62,54 +62,153 @@ server = Flask(__name__)
 # Initialize Dash app
 app = Dash(__name__, server=server, url_base_pathname='/')
 
-# App layout
 app.layout = html.Div([
+    # Barra superior tipo header
     html.Div([
-        html.H1("💼 Predictor de Salario", 
-                style={'textAlign': 'center', 'color': '#2c3e50', 'marginBottom': '10px'}),
-        html.P("Modelo de Regresión Lineal Simple - Con Base de Datos", 
-               style={'textAlign': 'center', 'color': '#7f8c8d', 'marginBottom': '30px'}),
-    ]),
-    
+        html.H2("Predicción de salario",
+                style={
+                    'color': 'white',
+                    'fontWeight': '600',
+                    'fontSize': '26px',
+                    'margin': '0'
+                }),
+        html.Span("Regresión Lineal + PostgreSQL",
+                  style={
+                      'color': '#f5f5f5',
+                      'fontSize': '14px'
+                  })
+    ], style={
+        'backgroundColor': '#1f2937',
+        'padding': '20px 40px',
+        'display': 'flex',
+        'flexDirection': 'column',
+        'alignItems': 'center',
+        'justifyContent': 'center',
+        'boxShadow': '0 2px 10px rgba(0,0,0,0.3)',
+        'borderBottom': '3px solid #f97316'
+    }),
+
+    # Contenido principal
     html.Div([
         html.Div([
-            html.Label("Años de Experiencia:", style={'fontWeight': 'bold', 'marginBottom': '10px'}),
+            html.H3("Introduce tus datos",
+                    style={
+                        'textAlign': 'center',
+                        'color': '#1f2937',
+                        'marginBottom': '20px',
+                        'fontWeight': '700'
+                    }),
+
+            html.Label("Años de experiencia:",
+                       style={'fontWeight': '600', 'color': '#374151', 'display': 'block'}),
             dcc.Input(
                 id='years-input',
                 type='number',
-                placeholder='Ingrese años (ej: 5)',
+                placeholder='Ejemplo: 4.5',
                 value=5,
                 min=0,
-                max=20,
+                max=40,
                 step=0.1,
-                style={'width': '100%', 'padding': '10px', 'fontSize': '16px', 'marginBottom': '15px'}
+                style={
+                    'width': '100%',
+                    'padding': '12px',
+                    'fontSize': '16px',
+                    'border': '1px solid #d1d5db',
+                    'borderRadius': '8px',
+                    'marginTop': '8px',
+                    'marginBottom': '20px',
+                    'backgroundColor': '#f9fafb'
+                }
             ),
-            html.Button('Predecir Salario', id='predict-button', n_clicks=0,
-                       style={'width': '100%', 'padding': '12px', 'backgroundColor': '#3498db', 
-                              'color': 'white', 'border': 'none', 'borderRadius': '5px',
-                              'fontSize': '16px', 'cursor': 'pointer', 'fontWeight': 'bold'}),
-        ], style={'maxWidth': '400px', 'margin': '0 auto', 'padding': '20px', 
-                  'backgroundColor': '#ecf0f1', 'borderRadius': '10px'}),
-    ], style={'marginBottom': '30px'}),
-    
-    html.Div([
-        html.Div(id='prediction-output', 
-                style={'textAlign': 'center', 'fontSize': '24px', 'fontWeight': 'bold',
-                       'color': '#27ae60', 'marginBottom': '20px', 'minHeight': '40px'}),
-        html.Div(id='db-status', 
-                style={'textAlign': 'center', 'fontSize': '12px', 'color': '#7f8c8d', 
-                       'marginBottom': '10px'}),
-    ]),
-    
-    html.Div([
-        dcc.Graph(id='salary-graph')
-    ], style={'maxWidth': '900px', 'margin': '0 auto'}),
-    
-    html.Div([
-        html.P("📊 ACT XI - Implementación Web del Modelo de Regresión Lineal con PostgreSQL", 
-               style={'textAlign': 'center', 'color': '#95a5a6', 'marginTop': '30px', 'fontSize': '12px'}),
-    ])
-], style={'padding': '20px', 'fontFamily': 'Arial, sans-serif', 'maxWidth': '1200px', 'margin': '0 auto'})
+
+            html.Button(
+                '🔮 Calcular Salario Estimado',
+                id='predict-button',
+                n_clicks=0,
+                style={
+                    'width': '100%',
+                    'padding': '12px',
+                    'backgroundColor': '#f97316',
+                    'color': 'white',
+                    'border': 'none',
+                    'borderRadius': '8px',
+                    'fontSize': '16px',
+                    'fontWeight': '600',
+                    'cursor': 'pointer',
+                    'transition': '0.3s'
+                }
+            ),
+
+            html.Div(id='prediction-output',
+                     style={
+                         'textAlign': 'center',
+                         'fontSize': '28px',
+                         'fontWeight': '700',
+                         'color': '#16a34a',
+                         'marginTop': '25px',
+                         'minHeight': '50px'
+                     }),
+
+            html.Div(id='db-status',
+                     style={
+                         'textAlign': 'center',
+                         'fontSize': '13px',
+                         'color': '#6b7280',
+                         'marginTop': '5px'
+                     }),
+
+        ], style={
+            'flex': '1',
+            'padding': '30px',
+            'backgroundColor': 'white',
+            'borderRadius': '16px',
+            'boxShadow': '0 6px 16px rgba(0,0,0,0.1)',
+            'maxWidth': '420px',
+            'margin': 'auto'
+        }),
+
+        html.Div([
+            dcc.Graph(id='salary-graph',
+                      style={'height': '420px'})
+        ], style={
+            'flex': '1',
+            'padding': '20px',
+            'backgroundColor': 'white',
+            'borderRadius': '16px',
+            'boxShadow': '0 6px 16px rgba(0,0,0,0.1)',
+            'marginTop': '40px',
+            'maxWidth': '900px',
+            'marginLeft': 'auto',
+            'marginRight': 'auto'
+        }),
+
+    ], style={
+        'display': 'flex',
+        'flexDirection': 'column',
+        'gap': '30px',
+        'padding': '40px',
+        'fontFamily': "'Poppins', sans-serif"
+    }),
+
+    # Pie de página
+    html.Footer([
+        html.P("📊 ACT XI - Aplicación Web de Regresión Lineal con PostgreSQL",
+               style={
+                   'textAlign': 'center',
+                   'color': '#e5e7eb',
+                   'fontSize': '13px',
+                   'margin': '0'
+               })
+    ], style={
+        'backgroundColor': '#1f2937',
+        'padding': '20px',
+        'marginTop': '50px'
+    })
+], style={
+    'background': 'linear-gradient(135deg, #f0f4f8, #e2e8f0)',
+    'minHeight': '100vh'
+})
+
 
 # Callback for prediction
 @app.callback(
@@ -170,7 +269,7 @@ def predict_salary(n_clicks, years):
 if __name__ == '__main__':
     print("\n🚀 Starting Salary Predictor Application...")
     print("📍 Access at: http://localhost:8050")
-    print("🗄️  Database: salary_predictor_db")
+    print("🗄️  Database: predic_salario_db")
     
     # Test database connection
     conn = get_db_connection()
@@ -181,4 +280,4 @@ if __name__ == '__main__':
         print("⚠️ No se pudo conectar a PostgreSQL (la app funcionará sin BD)")
     
     print("\n")
-    app.run_server(debug=True, host='0.0.0.0', port=8050)
+    app.run(debug=True, host='localhost', port=8050)
